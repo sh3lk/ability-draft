@@ -2,5 +2,5 @@
   "slug": "ability-draft-mode",
   "name": "Ability Draft",
   "version": "0.1.1",
-  "language": "LANGUAGE_TYPESCRIPT"
+  "language": "LANGUAGE_RUST"
 }

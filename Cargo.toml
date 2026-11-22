@@ -1,0 +1,18 @@
+[package]
+name = "ability-draft"
+version = "0.1.1"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+modlock = { path = "C:/Users/N_N/GolandProjects/modlock-rust/rust/modlock" }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

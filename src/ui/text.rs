@@ -1,0 +1,42 @@
+use crate::draft::Team;
+
+/// The words the mod shows.
+pub struct Word;
+
+impl Word {
+    pub const TITLE: &'static str = "Ability Draft";
+    pub const PREVIEW: &'static str = "Study the pool";
+    pub const PICKING: &'static str = "Picking";
+    pub const YOUR_TURN: &'static str = "Your turn!";
+    pub const HIDDEN_KING: &'static str = "The Hidden King";
+    pub const ARCHMOTHER: &'static str = "The Archmother";
+    pub const BOT: &'static str = "bot";
+    pub const AWAY: &'static str = "left";
+    pub const ADD_BOT: &'static str = "+ bot";
+    pub const CHOOSE_TEAM: &'static str = "Pick a team and press Ready";
+    pub const JOIN_TEAM: &'static str = "Join this team";
+    pub const UNREADY_BUTTON: &'static str = "Not ready";
+    pub const WAITING: &'static str = "Waiting";
+    pub const ALL_READY: &'static str = "Everyone is ready; the draft starts in";
+    pub const OPEN_SEAT: &'static str = "Open";
+    pub const NO_SEAT: &'static str = "Both teams are full; you get the first seat that opens";
+    pub const BOT_TAG: &'static str = "BOT";
+    pub const YOU: &'static str = "you";
+    pub const READY: &'static str = "Ready";
+    pub const PREPARING: &'static str = "Heroes are taking the field…";
+    pub const HERO_LOCKED: &'static str = "The draft gives your hero; it cannot change.";
+    pub const HERO_IN_DRAFT: &'static str = "Heroes are picked in the draft.";
+    pub const LATE_JOIN: &'static str = "The draft is over; you got random abilities.";
+    pub const MATCH_STARTED: &'static str =
+        "The match has started; you watch it and can join the next one.";
+    pub const BROKER: &'static str = "Broker";
+    pub const BROKER_NEVER: &'static str = "Never";
+    pub const MINUTES: &'static str = "min";
+}
+
+pub fn team_name(team: Team) -> &'static str {
+    match team {
+        Team::HiddenKing => Word::HIDDEN_KING,
+        Team::Archmother => Word::ARCHMOTHER,
+    }
+}
