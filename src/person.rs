@@ -3,7 +3,6 @@ use std::collections::BTreeMap;
 use modlock::prelude::*;
 use modlock::ui::hide;
 
-use crate::lobby::WaitView;
 use crate::r#match::{connected_people, Training};
 use crate::ui::{HudMask, Screen};
 
@@ -20,7 +19,6 @@ pub struct Person {
     pub screen: Screen,
     /// The rows of the Tab screen last sent to them.
     pub tab_rows: Vec<AbilityRow>,
-    pub wait_view: WaitView,
     pub training: Training,
     /// When their drafted hero was last asked for.
     hero_asked_at: Option<f64>,
@@ -37,7 +35,6 @@ impl Person {
             hud: HudMask::default(),
             screen: Screen::default(),
             tab_rows: Vec::new(),
-            wait_view: WaitView::default(),
             training: Training::default(),
             hero_asked_at: None,
             hero_clicked_at: None,

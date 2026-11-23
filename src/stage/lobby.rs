@@ -47,15 +47,10 @@ impl Lobby {
             let (player, slot) = (person.player(), person.slot());
             let seated = self.room.team_of(slot);
             let team = seated.or_else(|| self.room.open_team(|slot| self.helpers.holds(slot)));
-            match team {
-                Some(team) => {
-                    self.room.seat(slot, team);
-                    person
-                        .wait_view
-                        .show(player, team, shared.now, &mut person.hud);
-                }
-                None => person.wait_view.show_seatless(player, &mut person.hud),
+            if let Some(team) = team {
+                self.room.seat(slot, team);
             }
+            person.hud.hide_picker(player);
         }
     }
 

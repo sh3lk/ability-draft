@@ -4,7 +4,7 @@ use modlock::prelude::{Connection, Player};
 
 use super::pool::{drafted, PoolAbility, PoolHero, POOL_HEROES};
 use super::random::Rng;
-use super::slots::{ABILITY_SLOTS, ULTIMATE};
+use super::slots::{ABILITY_SLOTS, REGULAR_ABILITIES, ULTIMATE};
 use super::teams::Team;
 
 /// The board column after the abilities' columns, which the ability slots number.
@@ -162,6 +162,8 @@ pub struct Draft {
     hero_takers: HashMap<&'static str, usize>,
     /// By seat index: each drafter's ping, a press outside their turn, as Hearthstone's pings.
     pings: HashMap<usize, Spot>,
+    /// By seat index: the regular key its drafter chose, to swap with the next they press.
+    swapping: HashMap<usize, usize>,
     /// Grows with each change the board shows.
     revision: u64,
 }
@@ -188,6 +190,7 @@ impl Draft {
             ability_takers: HashMap::new(),
             hero_takers: HashMap::new(),
             pings: HashMap::new(),
+            swapping: HashMap::new(),
             revision: 0,
         }
     }
@@ -341,6 +344,34 @@ impl Draft {
             .collect()
     }
 
+    /// The regular key the seat's drafter chose to swap.
+    pub fn swapping(&self, seat_index: usize) -> Option<usize> {
+        self.swapping.get(&seat_index).copied()
+    }
+
+    /// A press on one of a seat's regular keys, by its drafter: on a key that
+    /// holds an ability it chooses the key, then on another key it swaps what
+    /// the two hold, and on the chosen key it lets it go. The ultimate's key
+    /// takes no part. False when the press does nothing.
+    pub fn swap(&mut self, seat_index: usize, slot: usize) -> bool {
+        let Some(seat) = self.seats.get_mut(seat_index) else {
+            return false;
+        };
+        if slot >= REGULAR_ABILITIES {
+            return false;
+        }
+        match self.swapping.remove(&seat_index) {
+            Some(chosen) if chosen == slot => {}
+            Some(chosen) => seat.picks.swap(chosen, slot),
+            None if seat.picks[slot].is_some() => {
+                self.swapping.insert(seat_index, slot);
+            }
+            None => return false,
+        }
+        self.revision += 1;
+        true
+    }
+
     /// A bot's pick, or one for a turn that ran out: the seat's own ping while it
     /// may take it, else at random, leaving alone what the seat's teammates
     /// pinged while anything else is left.
@@ -423,6 +454,7 @@ impl Draft {
         self.revision += 1;
         self.seats[index].away = true;
         self.ready.remove(&index);
+        self.swapping.remove(&index);
         if self.current() == Some(index) {
             self.deadline = self.deadline.min(now + BOT_SECONDS);
         }

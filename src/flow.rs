@@ -114,6 +114,14 @@ impl AbilityDraft {
         }
     }
 
+    /// A press on a key of one's own seat on the board.
+    pub fn swap(&mut self, player: Player, slot: usize) {
+        let person = self.shared.people.get_mut(player);
+        if let (Stage::Drafting(drafting), Some(person)) = (&mut self.stage, person) {
+            drafting.swap(&person.connection, slot);
+        }
+    }
+
     /// buydependentitem: the game's own command for an item that strengthens an ability.
     pub fn buy_imbuing_item(&mut self, player: Player, args: &str) {
         if self.playing(player).is_some() {

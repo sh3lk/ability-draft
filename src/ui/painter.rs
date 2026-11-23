@@ -91,14 +91,13 @@ pub fn paint_over(people: &mut People) {
     }
 }
 
-/// Gives every person the mouse, the game's HUD and its team picker back. An
+/// Gives every person the mouse and the game's team picker back. An
 /// empty screen clears the board and keeps the HUD claims, the Tab screen's
 /// and the ability bar's, which hide would drop with it.
 pub fn release_screens(people: &mut People) {
     for person in people.iter_mut() {
         let player = person.player();
         free_cursor(player, false);
-        person.hud.show_everything(player);
         person.hud.show_picker(player);
         show(player, panel());
         person.screen.drawn = Some(Drawn::NoBoard);

@@ -17,6 +17,6 @@ pub use holds::{HeroHold, MatchHold};
 pub use imbuing::buy_imbuing_item;
 pub use lanes::{match_started, start_on_ropes};
 pub use over::match_over;
-pub use roster::{connected_people, controller_of, HeroRead, HeroReads};
+pub use roster::{connected_people, HeroRead, HeroReads};
 pub use rules::game_rules;
 pub use upgrades::Training;

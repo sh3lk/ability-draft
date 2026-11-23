@@ -2,7 +2,8 @@ use std::collections::HashSet;
 
 use modlock::prelude::{Connection, Player};
 
-use super::{pick_board, Draft, Drafter, Entrant, Phase, Rng, Team, POOL_SIZE};
+use super::draft::POOL_SIZE;
+use super::{pick_board, Draft, Drafter, Entrant, Phase, Rng, Team, ULTIMATE};
 
 fn person(slot: i32, steam_id: u64) -> Connection {
     Connection {
@@ -161,4 +162,30 @@ fn a_seat_left_is_picked_for_and_comes_back_with_a_full_turn() {
     assert_eq!(draft.phase, Phase::Picking);
     draft.rejoin(index, 0.0);
     assert!(!draft.seats[index].away);
+}
+
+#[test]
+fn a_seat_swaps_its_regular_keys_and_never_the_ultimate() {
+    let mut draft = draft_of(5);
+    let hero = draft.board[0];
+    let first = &hero.abilities[0];
+    draft.seats[0].picks[0] = Some(first);
+
+    // An empty key is not chosen, nor the ultimate's.
+    assert!(!draft.swap(0, 1));
+    assert!(!draft.swap(0, ULTIMATE));
+    assert_eq!(draft.swapping(0), None);
+
+    // A press chooses a key, and one more on it lets it go.
+    assert!(draft.swap(0, 0));
+    assert_eq!(draft.swapping(0), Some(0));
+    assert!(draft.swap(0, 0));
+    assert_eq!(draft.swapping(0), None);
+
+    // A press on another key swaps the two, an empty one too.
+    assert!(draft.swap(0, 0));
+    assert!(draft.swap(0, 2));
+    assert_eq!(draft.swapping(0), None);
+    assert!(draft.seats[0].picks[0].is_none());
+    assert_eq!(draft.seats[0].picks[2].map(|pick| pick.name), Some(first.name));
 }

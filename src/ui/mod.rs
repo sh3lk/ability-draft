@@ -11,6 +11,7 @@ macro_rules! style {
     };
 }
 
+mod avatar;
 mod board;
 mod cues;
 mod helper;

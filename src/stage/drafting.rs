@@ -1,6 +1,6 @@
 use modlock::prelude::*;
 
-use super::{show_waiting, Preparing, Shared, Stage};
+use super::{hide_pickers, Preparing, Shared, Stage};
 use crate::draft::{Draft, Phase, Spot};
 use crate::ui::{paint_draft, Cues, TooltipHelpers};
 
@@ -24,7 +24,7 @@ impl Drafting {
         let now = shared.now;
         shared.match_hold.hold();
         self.follow_leavers(now);
-        show_waiting(shared, &self.draft, false);
+        hide_pickers(shared);
         self.helpers.frame(now);
         shared.hero_hold.hold_seats(&self.draft.seats);
 
@@ -47,11 +47,7 @@ impl Drafting {
             return Stage::Drafting(self);
         }
 
-        // The game's HUD shows again at the last pick, which ends the draft.
         self.cues.end();
-        for person in shared.people.iter_mut() {
-            person.hud.show_everything(person.player());
-        }
         self.helpers.remove();
         paint_draft(&mut shared.people, &self.draft, now, &self.helpers.tips());
         Stage::Preparing(Preparing::new(self.draft, self.helpers, now))
@@ -84,6 +80,16 @@ impl Drafting {
         }
         if let Some(seat) = self.draft.seat_index_of(connection) {
             self.draft.mark_ready(seat, now);
+        }
+    }
+
+    /// A press on a key of one's own seat, which reorders one's regular keys.
+    pub fn swap(&mut self, connection: &Connection, slot: usize) {
+        if self.draft.phase == Phase::Done {
+            return;
+        }
+        if let Some(seat) = self.draft.seat_index_of(connection) {
+            self.draft.swap(seat, slot);
         }
     }
 

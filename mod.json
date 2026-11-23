@@ -1,6 +1,6 @@
 {
   "slug": "ability-draft-mode",
   "name": "Ability Draft",
-  "version": "0.1.1",
+  "version": "0.1.6",
   "language": "LANGUAGE_RUST"
 }

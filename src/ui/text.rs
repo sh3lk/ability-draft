@@ -8,6 +8,8 @@ impl Word {
     pub const PREVIEW: &'static str = "Study the pool";
     pub const PICKING: &'static str = "Picking";
     pub const YOUR_TURN: &'static str = "Your turn!";
+    pub const SWAP_KEYS: &'static str = "Tap a slot, then another to swap";
+    pub const SWAP_WITH: &'static str = "Tap the slot to swap with";
     pub const HIDDEN_KING: &'static str = "The Hidden King";
     pub const ARCHMOTHER: &'static str = "The Archmother";
     pub const BOT: &'static str = "bot";
@@ -22,6 +24,7 @@ impl Word {
     pub const NO_SEAT: &'static str = "Both teams are full; you get the first seat that opens";
     pub const BOT_TAG: &'static str = "BOT";
     pub const YOU: &'static str = "you";
+    pub const YOUR_TEAM: &'static str = "Your team";
     pub const READY: &'static str = "Ready";
     pub const PREPARING: &'static str = "Heroes are taking the field…";
     pub const HERO_LOCKED: &'static str = "The draft gives your hero; it cannot change.";

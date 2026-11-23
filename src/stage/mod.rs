@@ -13,7 +13,7 @@ pub use lobby::Lobby;
 pub use playing::Playing;
 
 use crate::broker::BrokerOpening;
-use crate::draft::{Draft, Rng};
+use crate::draft::Rng;
 use crate::person::People;
 use crate::r#match::{HeroHold, MatchHold};
 use crate::ui::paint_over;
@@ -84,22 +84,11 @@ impl Stage {
     }
 }
 
-/// Keeps those waiting through a draft as they joined, on no team of the
-/// game's and without a hero, where the game keeps the view still and the
-/// cursor free; a spectator's camera would fly and take the cursor. Each has
-/// the game's team picker hidden. One with a seat sees their team's spot,
-/// unless they are taking their drafted hero; one who arrived after the lobby
-/// has no seat, watches the draft, and watches the match as a spectator.
-fn show_waiting(shared: &mut Shared, draft: &Draft, taking_heroes: bool) {
-    let now = shared.now;
+/// Those waiting through a lobby or a draft stay as they joined, on no team
+/// of the game's and without a hero, under the mod's screen, which covers the
+/// game's view; each has the game's team picker hidden until the match begins.
+fn hide_pickers(shared: &mut Shared) {
     for person in shared.people.iter_mut() {
-        let player = person.player();
-        match draft.seat_of(&person.connection) {
-            Some(_) if taking_heroes => {}
-            Some(seat) => person
-                .wait_view
-                .show(player, seat.team, now, &mut person.hud),
-            None => person.wait_view.show_seatless(player, &mut person.hud),
-        }
+        person.hud.hide_picker(person.player());
     }
 }

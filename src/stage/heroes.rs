@@ -1,7 +1,7 @@
 use modlock::prelude::*;
 use modlock::ui::ability_bar_presses;
 
-use super::{show_waiting, Playing, Shared, Stage};
+use super::{hide_pickers, Playing, Shared, Stage};
 use crate::draft::Draft;
 use crate::flow::AbilityDraft;
 use crate::r#match::{grant, owns_keys, standing, start_on_ropes};
@@ -32,7 +32,7 @@ impl Preparing {
         let now = shared.now;
         shared.match_hold.hold();
         self.draft.follow_slots(&players());
-        show_waiting(shared, &self.draft, false);
+        hide_pickers(shared);
         if !self.helpers.gone() && now - self.since < HELPERS_LEAVE_SECONDS {
             paint_draft(&mut shared.people, &self.draft, now, &Tips::new());
             return Stage::Preparing(self);
@@ -56,7 +56,7 @@ impl Heroes {
         let now = shared.now;
         shared.match_hold.hold();
         self.draft.follow_slots(&players());
-        show_waiting(shared, &self.draft, true);
+        hide_pickers(shared);
 
         let mut all_standing = true;
         for seat in self.draft.seats.iter().filter(|seat| !seat.away) {
@@ -97,7 +97,6 @@ impl Heroes {
         }
         for person in shared.people.iter_mut() {
             let player = person.player();
-            person.wait_view.restore(player);
             // A click on the ability bar sends the game nothing for a drafted ability.
             ability_bar_presses(player, AbilityDraft::upgrade_from_bar);
         }
