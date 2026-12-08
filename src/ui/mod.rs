@@ -18,6 +18,7 @@ mod helper;
 mod hud;
 mod lobby;
 mod painter;
+mod seats;
 mod sounds;
 mod tab;
 mod text;

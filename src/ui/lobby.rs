@@ -10,14 +10,14 @@ use crate::draft::{Team, TEAM_SEATS};
 use crate::flow::AbilityDraft;
 use crate::lobby::{LobbyBot, LobbyPerson, LobbyState};
 
-const TILE_WIDTH: i32 = 138;
+pub(super) const TILE_WIDTH: i32 = 138;
 const TILE_HEIGHT: i32 = 128;
-const TILE_GAP: i32 = 6;
+pub(super) const TILE_GAP: i32 = 6;
 const FACE_SIZE: i32 = 52;
-const SIDE: i32 = 18;
-const STRIP_PADDING: i32 = 10;
+pub(super) const SIDE: i32 = 18;
+pub(super) const STRIP_PADDING: i32 = 10;
 /// The window holds a team's six seats in one row.
-const WINDOW_WIDTH: i32 = TEAM_SEATS as i32 * TILE_WIDTH
+pub(super) const WINDOW_WIDTH: i32 = TEAM_SEATS as i32 * TILE_WIDTH
     + (TEAM_SEATS as i32 - 1) * TILE_GAP
     + 2 * (SIDE + STRIP_PADDING);
 
@@ -37,7 +37,7 @@ pub fn draw_lobby(player: Player, view: &LobbyState) {
                     width: WINDOW_WIDTH, horizontal_align: Align::Center, vertical_align: Align::Center,
                     flow: Flow::Down, background: Color::LOBBY_WINDOW,
                 }}>
-                    {head(view.broker)}
+                    {head(Word::CHOOSE_TEAM, Some(broker_button(view.broker)))}
                     <panel style={{ width: percent(100), flow: Flow::Down, padding: [SIDE, SIDE, 6, SIDE] }}>
                         {team_strip(Team::HiddenKing, me, view)}
                         {team_strip(Team::Archmother, me, view)}
@@ -49,7 +49,8 @@ pub fn draw_lobby(player: Player, view: &LobbyState) {
     );
 }
 
-fn head(broker: BrokerOpening) -> Element {
+/// A window's head: the mod's name, what to do in the window, and a button at its right.
+pub(super) fn head(hint: &str, action: Option<Element>) -> Element {
     ui! {
         <panel style={{ width: percent(100), flow: Flow::Down }}>
             <panel style={{ width: percent(100), height: 66, flow: Flow::Right, padding: [0, SIDE] }}>
@@ -61,13 +62,13 @@ fn head(broker: BrokerOpening) -> Element {
                     }}
                 />
                 <label
-                    text={Word::CHOOSE_TEAM}
+                    text={hint}
                     style={{
                         width: FILL, vertical_align: Align::Center, margin: [6, 0, 0, 14], font_size: 14,
                         color: Color::MUTED,
                     }}
                 />
-                {broker_button(broker)}
+                {action}
             </panel>
             <panel style={{ width: percent(100), height: 2, background: Color::ACCENT }} />
         </panel>

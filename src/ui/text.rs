@@ -29,9 +29,12 @@ impl Word {
     pub const PREPARING: &'static str = "Heroes are taking the field…";
     pub const HERO_LOCKED: &'static str = "The draft gives your hero; it cannot change.";
     pub const HERO_IN_DRAFT: &'static str = "Heroes are picked in the draft.";
-    pub const LATE_JOIN: &'static str = "The draft is over; you got random abilities.";
-    pub const MATCH_STARTED: &'static str =
-        "The match has started; you watch it and can join the next one.";
+    pub const JOIN_DRAFT: &'static str = "Draft in progress. Take a bot's seat to join";
+    pub const JOIN_MATCH: &'static str = "Match in progress. Take a bot's seat to play";
+    pub const BOTS: &'static str = "bots";
+    pub const TAKE_SEAT: &'static str = "Take seat";
+    pub const PLAYER_TAG: &'static str = "Player";
+    pub const SEAT_AS_IS: &'static str = "You get the bot's hero and abilities as they are";
     pub const BROKER: &'static str = "Broker";
     pub const BROKER_NEVER: &'static str = "Never";
     pub const MINUTES: &'static str = "min";

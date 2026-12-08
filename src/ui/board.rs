@@ -141,12 +141,12 @@ fn slide() -> Transition {
 
 /// What a board hero or ability, or a key of one's own, takes under the
 /// pointer: the mod's green frame over a dark green.
-fn lit() -> Style {
+pub(super) fn lit() -> Style {
     // The frame is drawn from its width and its color together.
     style! { border_width: 2, border_color: Color::ACCENT, background: Color::CARD_ON_TURN }
 }
 
-fn ease() -> Transition {
+pub(super) fn ease() -> Transition {
     Transition {
         seconds: HOVER_SECONDS,
         ..Default::default()
@@ -243,7 +243,7 @@ fn face(seat: &Seat, style: Style, height: i32) -> Element {
 }
 
 /// A question mark of size pixels, centered in a box height pixels tall.
-fn question_mark(style: Style, height: i32, size: i32) -> Element {
+pub(super) fn question_mark(style: Style, height: i32, size: i32) -> Element {
     let top = ((height as f32 - size as f32 * LINE_HEIGHT) / 2.0).max(0.0);
     let style = style! { background: Color::WELL }
         .merge(style)

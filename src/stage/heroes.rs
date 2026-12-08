@@ -42,6 +42,11 @@ impl Preparing {
             since: now,
         })
     }
+
+    /// A press on a bot's seat by one with none; the bot has not joined yet.
+    pub fn take_seat(&mut self, connection: &Connection, index: usize, now: f64) {
+        self.draft.take_seat(index, connection, now);
+    }
 }
 
 /// The drafted heroes are taking the field.
@@ -85,6 +90,12 @@ impl Heroes {
         }
         paint_draft(&mut shared.people, &self.draft, now, &Tips::new());
         Stage::Heroes(self)
+    }
+
+    /// A press on a bot's seat by one with none, who is then asked for the
+    /// seat's hero as any drafter; the bot has not joined yet.
+    pub fn take_seat(&mut self, connection: &Connection, index: usize, now: f64) {
+        self.draft.take_seat(index, connection, now);
     }
 
     /// Lets the heroes go with their drafted abilities and starts the match.

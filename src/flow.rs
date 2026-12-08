@@ -122,6 +122,21 @@ impl AbilityDraft {
         }
     }
 
+    /// A press on a bot's seat by one who came after the lobby and has none.
+    pub fn take_seat(&mut self, player: Player, index: usize) {
+        let now = self.shared.now;
+        let Some(person) = self.shared.people.get_mut(player) else {
+            return;
+        };
+        match &mut self.stage {
+            Stage::Drafting(drafting) => drafting.take_seat(&person.connection, index, now),
+            Stage::Preparing(preparing) => preparing.take_seat(&person.connection, index, now),
+            Stage::Heroes(heroes) => heroes.take_seat(&person.connection, index, now),
+            Stage::Playing(playing) => playing.take_seat(person, index, now),
+            Stage::Lobby(_) | Stage::Over => {}
+        }
+    }
+
     /// buydependentitem: the game's own command for an item that strengthens an ability.
     pub fn buy_imbuing_item(&mut self, player: Player, args: &str) {
         if self.playing(player).is_some() {

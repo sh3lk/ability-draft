@@ -165,6 +165,43 @@ fn a_seat_left_is_picked_for_and_comes_back_with_a_full_turn() {
 }
 
 #[test]
+fn a_person_takes_a_bots_seat_with_what_it_drafted_and_a_full_turn() {
+    let mut rng = Rng::seeded(8);
+    let mut draft = draft_of(8);
+    draft.start(0.0);
+    // The picks run until a bot that has drafted something is on turn.
+    let mut now = 0.0;
+    let index = loop {
+        let on_turn = draft.current().expect("a seat on turn");
+        let seat = &draft.seats[on_turn];
+        if seat.is_bot() && seat.picks.iter().any(Option::is_some) {
+            break on_turn;
+        }
+        now += 1.0;
+        draft.pick_random(now, &mut rng);
+    };
+    let picks = draft.seats[index].picks.map(|pick| pick.map(|pick| pick.name));
+    let late = person(5, 55);
+
+    // A person's seat is not taken, nor a seat by one who has one.
+    let owned = draft.seat_index_of(&person(1, 11)).expect("a seat");
+    assert!(!draft.take_seat(owned, &late, now));
+    assert!(!draft.take_seat(index, &person(1, 11), now));
+
+    assert!(draft.take_seat(index, &late, now));
+    let seat = &draft.seats[index];
+    assert_eq!(draft.seat_index_of(&late), Some(index));
+    assert_eq!(seat.slot, Some(5));
+    assert_eq!(seat.name, late.name);
+    assert_eq!(seat.picks.map(|pick| pick.map(|pick| pick.name)), picks);
+    // The bot's short turn became a person's.
+    assert!(draft.seconds_left(now) >= 10);
+
+    // The seat is a person's now, so no other takes it.
+    assert!(!draft.take_seat(index, &person(6, 66), now));
+}
+
+#[test]
 fn a_seat_swaps_its_regular_keys_and_never_the_ultimate() {
     let mut draft = draft_of(5);
     let hero = draft.board[0];

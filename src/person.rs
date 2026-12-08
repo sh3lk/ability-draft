@@ -22,10 +22,9 @@ pub struct Person {
     pub training: Training,
     /// When their drafted hero was last asked for.
     hero_asked_at: Option<f64>,
-    /// When they, a drafter with no hero, clicked the game's hero picker in the match.
+    /// When they, with a seat and no hero in the match, clicked the game's hero
+    /// picker, or took a bot's seat.
     pub hero_clicked_at: Option<f64>,
-    /// Whether they, who came after the lobby, were made a spectator.
-    pub sent_to_spectators: bool,
 }
 
 impl Person {
@@ -38,7 +37,6 @@ impl Person {
             training: Training::default(),
             hero_asked_at: None,
             hero_clicked_at: None,
-            sent_to_spectators: false,
         }
     }
 

@@ -83,6 +83,15 @@ impl Drafting {
         }
     }
 
+    /// A press on a bot's seat by one with none, who drafts on from where the bot stood.
+    pub fn take_seat(&mut self, connection: &Connection, index: usize, now: f64) {
+        if self.draft.take_seat(index, connection, now) {
+            log!("draft: {} took the bot's seat {index}", connection.name);
+        } else {
+            self.cues.refuse(connection.player);
+        }
+    }
+
     /// A press on a key of one's own seat, which reorders one's regular keys.
     pub fn swap(&mut self, connection: &Connection, slot: usize) {
         if self.draft.phase == Phase::Done {

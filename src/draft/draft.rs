@@ -446,6 +446,26 @@ impl Draft {
         self.deadline = now + self.turn_seconds();
     }
 
+    /// Gives a bot's seat, with all it drafted, to a person who has none, with a
+    /// full turn if it is the seat's. False when the seat is no bot's or the
+    /// person has a seat.
+    pub fn take_seat(&mut self, index: usize, connection: &Connection, now: f64) -> bool {
+        if connection.bot || self.seat_index_of(connection).is_some() {
+            return false;
+        }
+        let Some(seat) = self.seats.get_mut(index).filter(|seat| seat.is_bot()) else {
+            return false;
+        };
+        seat.drafter = Drafter::of(connection);
+        seat.slot = Some(connection.player.slot());
+        seat.name = connection.name.clone();
+        self.revision += 1;
+        if self.current() == Some(index) {
+            self.deadline = self.deadline.max(now + PICK_SECONDS);
+        }
+        true
+    }
+
     /// Marks the seat away, so the draft picks for it.
     pub fn leave(&mut self, index: usize, now: f64) {
         if self.seats[index].away {

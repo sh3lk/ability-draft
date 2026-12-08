@@ -33,8 +33,8 @@ impl Lobby {
 
     /// Puts each person on a team of the mod's, the smaller one with a seat;
     /// with both teams full, they wait with no seat and take the first that
-    /// opens. The teams are made here: one who arrives after the lobby gets no
-    /// seat. Each one waiting has the game's team picker hidden, and one on a
+    /// opens. The teams are made here: one who arrives after the lobby takes a
+    /// bot's seat or none. Each one waiting has the game's team picker hidden, and one on a
     /// team sees their team's spot. Modlock also hides the rest of the game's
     /// HUD until the last pick.
     fn seat_waiting(&mut self, shared: &mut Shared) {
