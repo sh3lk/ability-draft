@@ -8,7 +8,7 @@ publish = false
 crate-type = ["cdylib"]
 
 [dependencies]
-modlock = { path = "C:/Users/N_N/GolandProjects/modlock-rust/rust/modlock" }
+modlock = { git = "https://github.com/sh3lk/modlock", branch = "feat/rust-sdk" }
 
 [profile.release]
 opt-level = 3

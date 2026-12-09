@@ -12,6 +12,7 @@ dependencies = [
 [[package]]
 name = "modlock"
 version = "0.1.0"
+source = "git+https://github.com/sh3lk/modlock?branch=feat%2Frust-sdk#7e489b2c7802fd9d1f57dff3a159e1609c489cac"
 dependencies = [
  "modlock-macros",
 ]
@@ -19,3 +20,4 @@ dependencies = [
 [[package]]
 name = "modlock-macros"
 version = "0.1.0"
+source = "git+https://github.com/sh3lk/modlock?branch=feat%2Frust-sdk#7e489b2c7802fd9d1f57dff3a159e1609c489cac"
