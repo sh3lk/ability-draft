@@ -10,12 +10,6 @@ An ability draft for Deadlock
 - `modlock dev --watch .` starts a local server with the mod, launches Deadlock and reloads the mod on each save.
 - `modlock play --host .` starts a server for a friend and prints a code. The friend joins with `modlock join <code>`.
 
-## The Broker
-
-The corrupted item shop, which the game removed, works again in the match. The lobby chooses when it first opens: after about 15 or 30 minutes, or never; 30 to begin with. It then restocks every 15 minutes, each time allowing one more item to be corrupted.
-
-Bots corrupt their items on their own and for free, under the same limit, starting with the most expensive.
-
 ## Development
 
 The mod is written in Rust, so building it needs [Rust](https://rustup.rs/) with the `wasm32-wasip1` target: `rustup target add wasm32-wasip1`.
