@@ -14,7 +14,7 @@ mod tests;
 pub use draft::{pick_board, Draft, Drafter, Entrant, Phase, Picks, Seat, Spot, HERO_COLUMN};
 pub use leftovers::leftover_picks;
 pub use pool::{
-    drafted, hero_by_id, hero_card, pool_ability, PoolAbility, PoolHero, NO_HERO, POOL_HEROES,
+    drafted, hero_by_id, hero_card, native, pool_ability, PoolAbility, PoolHero, NO_HERO, POOL_HEROES,
 };
 pub use random::Rng;
 pub use slots::{ABILITY_SLOTS, ALTERNATE, REGULAR_ABILITIES, ULTIMATE};

@@ -213,7 +213,7 @@ impl Playing {
         if spawned(&read.pawn, &read.owned) {
             let seat = &mut self.draft.seats[index];
             grant(player, &seat.picks, &read.owned);
-            keep_upgrades(player, &seat.picks, &read.owned, &mut seat.bought);
+            keep_upgrades(player, read.pawn.hero, &seat.picks, &read.owned, &mut seat.bought);
             self.hand_over(index, read);
         }
     }

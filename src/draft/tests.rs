@@ -226,3 +226,14 @@ fn a_seat_swaps_its_regular_keys_and_never_the_ultimate() {
     assert!(draft.seats[0].picks[0].is_none());
     assert_eq!(draft.seats[0].picks[2].map(|pick| pick.name), Some(first.name));
 }
+
+#[test]
+fn a_heros_own_ability_in_its_own_slot_is_native() {
+    use super::{native, POOL_HEROES};
+    let hero = &POOL_HEROES[0];
+    let other = &POOL_HEROES[1];
+    assert!(native(hero.id, 1, &hero.abilities[1]));
+    assert!(!native(hero.id, 2, &hero.abilities[1]));
+    assert!(!native(other.id, 1, &hero.abilities[1]));
+    assert!(!native(u32::MAX, 1, &hero.abilities[1]));
+}

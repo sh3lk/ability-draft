@@ -43,6 +43,14 @@ pub fn hero_by_id(id: u32) -> Option<&'static PoolHero> {
     POOL_HEROES.iter().find(|hero| hero.id == id)
 }
 
+/// Whether the hero with id holds ability in slot as its own: the game then
+/// keeps the ability's upgrades and the points spent on them itself.
+pub fn native(id: u32, slot: usize, ability: &PoolAbility) -> bool {
+    hero_by_id(id)
+        .and_then(|hero| hero.abilities.get(slot))
+        .is_some_and(|own| own.name == ability.name)
+}
+
 /// Abilities the board shows crossed out from the start, which nobody may
 /// draft. Sinclair's Audience Participation, drafted onto another hero, copies
 /// nothing. Deadman Danny's Charge Blast and Flamethrower take the ability on

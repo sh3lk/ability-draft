@@ -1,7 +1,7 @@
 use modlock::prelude::*;
 
 use super::brought::make_room_for;
-use crate::draft::{Picks, PoolAbility, ABILITY_SLOTS, ULTIMATE};
+use crate::draft::{native, Picks, PoolAbility, ABILITY_SLOTS, ULTIMATE};
 
 /// Whether the hero is up: alive, with stamina.
 pub fn standing(pawn: &Pawn) -> bool {
@@ -86,12 +86,17 @@ fn held_in(owned: &[Ability], slot: usize) -> Option<&Ability> {
 /// drafted one, given back after the game put its own abilities back, the form
 /// it turns into once pressed, such as ability_magician_cloneturret_trigger,
 /// or the wolf's while Lycan Curse runs.
-pub fn keep_upgrades(player: Player, picks: &Picks, owned: &[Ability], bought: &mut [u32; 4]) {
+///
+/// A key that holds the hero's own ability in its own slot is left to the game,
+/// which keeps those upgrades and the points paid for them: writing the bits
+/// back here, free, after the game had taken them back with a refund gave the
+/// player the points twice.
+pub fn keep_upgrades(player: Player, hero: u32, picks: &Picks, owned: &[Ability], bought: &mut [u32; 4]) {
     for slot in ABILITY_SLOTS {
         let (Some(held), Some(pick)) = (held_in(owned, slot), picks[slot]) else {
             continue;
         };
-        if !already_given(held, pick) && !swapped_in(held, owned) {
+        if !rewrites(hero, slot, held, pick, owned) {
             continue;
         }
         let merged = bought[slot] | held.upgrades;
@@ -110,6 +115,13 @@ pub fn keep_upgrades(player: Player, picks: &Picks, owned: &[Ability], bought: &
             );
         }
     }
+}
+
+/// Whether keep_upgrades writes the key's bought bits back onto held, the
+/// ability of slot: only onto the drafted pick or a form of it, and never onto
+/// the hero's own ability in its own slot.
+fn rewrites(hero: u32, slot: usize, held: &Ability, pick: &PoolAbility, owned: &[Ability]) -> bool {
+    !native(hero, slot, pick) && (already_given(held, pick) || swapped_in(held, owned))
 }
 
 fn give(player: Player, owned: &[Ability], wanted: &Wanted) {
@@ -139,5 +151,35 @@ fn give(player: Player, owned: &[Ability], wanted: &Wanted) {
             upgrades: Some(held.upgrades),
             ..Default::default()
         });
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::draft::POOL_HEROES;
+
+    fn holding(pick: &PoolAbility, slot: usize) -> Ability {
+        Ability {
+            name: pick.name.to_string(),
+            slot: slot as i32,
+            ..Default::default()
+        }
+    }
+
+    #[test]
+    fn upgrades_stay_with_the_game_on_a_heros_own_key() {
+        let hero = &POOL_HEROES[0];
+        let own = &hero.abilities[1];
+        let held = holding(own, 1);
+        assert!(!rewrites(hero.id, 1, &held, own, &[held.clone()]));
+    }
+
+    #[test]
+    fn upgrades_are_kept_on_a_drafted_key() {
+        let hero = &POOL_HEROES[0];
+        let drafted = &POOL_HEROES[1].abilities[1];
+        let held = holding(drafted, 1);
+        assert!(rewrites(hero.id, 1, &held, drafted, &[held.clone()]));
     }
 }
